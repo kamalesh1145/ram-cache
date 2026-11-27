@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2
+
+- Shorter extension page: the settings, development and release notes moved to DEVELOPMENT.md on GitHub.
+  The settings are still listed in the Feature Contributions tab.
+
 ## 0.7.1
 
 - Source moved to https://github.com/kamalesh1145/ram-cache. The Marketplace page now links there,
