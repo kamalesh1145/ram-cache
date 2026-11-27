@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- Source moved to https://github.com/kamalesh1145/ram-cache. The Marketplace page now links there,
+  and the screenshot shows.
+- Published with Trusted Publishing from GitHub Actions.
+
 ## 0.7.0 (first public release)
 
 - Sidebar panel: a donut chart of used, cache and free memory, a Clear RAM cache now button, an
