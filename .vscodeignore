@@ -1,0 +1,10 @@
+test/**
+.vscode/**
+*.vsix
+node_modules/**
+media/Generated_img.png
+CLAUDE.md
+.gitignore
+media/screenshot-*.png
+media/publisher-logo-128.png
+.github/**

@@ -1,0 +1,181 @@
+{
+  "name": "ram-cache",
+  "displayName": "RAM Cache",
+  "description": "Live RAM graph and an in-depth breakdown by process, application and folder. Clears the OS file cache automatically at a threshold without stopping any program. Linux, macOS and Windows.",
+  "version": "0.7.0",
+  "publisher": "KamaleshAP",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kamalesh1145/ram-cache.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kamalesh1145/ram-cache/issues"
+  },
+  "homepage": "https://github.com/kamalesh1145/ram-cache#readme",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ram",
+    "memory",
+    "cache",
+    "monitor",
+    "performance"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:ram.sidebar"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ram.openDashboard",
+        "title": "Open Dashboard",
+        "category": "RAM",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "ram.clearCacheNow",
+        "title": "Clear RAM Cache Now",
+        "category": "RAM"
+      },
+      {
+        "command": "ram.toggleAutoClear",
+        "title": "Toggle Automatic Cache Clearing",
+        "category": "RAM"
+      },
+      {
+        "command": "ram.setupCacheClearing",
+        "title": "Set Up Cache Clearing (one time, needs administrator)",
+        "category": "RAM"
+      },
+      {
+        "command": "ram.purgePipCache",
+        "title": "Purge pip Cache (disk)",
+        "category": "RAM"
+      },
+      {
+        "command": "ram.clearThumbnails",
+        "title": "Clear Thumbnail Cache (disk, Linux)",
+        "category": "RAM"
+      },
+      {
+        "command": "ram.reload",
+        "title": "Reload",
+        "category": "RAM",
+        "icon": "$(refresh)"
+      }
+    ],
+    "configuration": {
+      "title": "RAM",
+      "properties": {
+        "ram.autoClear.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Clear the OS file cache automatically when RAM including cache reaches the threshold. Running programs are never stopped."
+        },
+        "ram.autoClear.thresholdPercent": {
+          "type": "number",
+          "default": 95,
+          "minimum": 50,
+          "maximum": 99,
+          "description": "Clear the cache when RAM used including cache reaches this percentage."
+        },
+        "ram.autoClear.dropLevel": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "enumDescriptions": [
+            "1: page cache only (file contents). Gentlest; recommended on production servers.",
+            "2: dentries and inodes only (file and directory metadata).",
+            "3: both page cache and dentries/inodes. Frees the most."
+          ],
+          "default": 1,
+          "description": "Linux only: the value written to /proc/sys/vm/drop_caches when the cache is cleared. Every level is non-destructive; unsaved (dirty) data is never dropped."
+        },
+        "ram.autoClear.minCacheGB": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Only clear automatically if at least this much cache would be freed."
+        },
+        "ram.autoClear.cooldownMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "Minimum time between two automatic clears."
+        },
+        "ram.pressureWarning.thresholdPercent": {
+          "type": "number",
+          "default": 90,
+          "minimum": 50,
+          "maximum": 99,
+          "description": "Warn, naming the biggest processes, when memory used by programs (cache excluded) reaches this percentage. Clearing the cache cannot help then."
+        },
+        "ram.sampleIntervalSeconds": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "How often RAM is sampled."
+        },
+        "ram.historyMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "How much history the graph keeps."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ram",
+          "title": "RAM",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ram": [
+        {
+          "type": "webview",
+          "id": "ram.sidebar",
+          "name": "Memory"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "ram.reload",
+          "when": "view == ram.sidebar",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx --yes @vscode/vsce@4.1.1 package",
+    "publish": "npx --yes @vscode/vsce@4.1.1 publish"
+  }
+}

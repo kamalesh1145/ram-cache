@@ -1,0 +1,35 @@
+# Publishes the RAM Cache extension (this repository) to the VS Code Marketplace with Trusted Publishing
+# (OIDC): no Personal Access Token is stored anywhere. The Marketplace publisher "KamaleshAP" has a
+# Trusted Publishing policy for: owner kamalesh1145, repository ram-cache, workflow publish-ram-cache.yml.
+#
+# Run it: GitHub → Actions → "Publish RAM Cache" → Run workflow.
+# It also runs when a tag like ram-cache-v0.7.1 is pushed.
+# Raise "version" in package.json first; an already-published version is skipped.
+name: Publish RAM Cache
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'ram-cache-v*'
+
+permissions:
+  contents: read
+  id-token: write   # lets the job get the OIDC token the Marketplace trusts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test
+        run: npm test
+
+      - name: Publish to the VS Code Marketplace
+        run: >
+          npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate

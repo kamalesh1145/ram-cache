@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.7.0 (first public release)
+
+- Sidebar panel: a donut chart of used, cache and free memory, a Clear RAM cache now button, an
+  Open dashboard button, an auto clear switch and the top memory users.
+- Dashboard: a live graph, and memory by process, application and folder.
+- Automatic cache clearing at a threshold, 95% by default, using the gentlest level, page cache
+  only (`ram.autoClear.dropLevel` = 1).
+- A warning when programs themselves use 90% of RAM or more.
+- Reload button in the panel title bar.
+- Linux, macOS and Windows support. The macOS and Windows code paths have not yet been tested
+  on real machines.
