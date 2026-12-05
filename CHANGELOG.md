@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- New logo: a circuit-line ram head on a dark badge, used for the extension icon and the dashboard.
+
 ## 0.7.2
 
 - Shorter extension page: the settings, development and release notes moved to DEVELOPMENT.md on GitHub.
