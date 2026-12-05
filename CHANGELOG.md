@@ -2,7 +2,7 @@
 
 ## 0.7.3
 
-- New logo: a circuit-line ram head on a dark badge, used for the extension icon and the dashboard.
+- New logo: a circuit-line ram head on a dark badge, used for the extension icon, the dashboard and the activity-bar (sidebar) icon.
 
 ## 0.7.2
 
