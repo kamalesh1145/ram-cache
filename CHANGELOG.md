@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5
+
+- New black-and-white ram-head logo for the extension icon, the dashboard and the activity-bar (sidebar) icon.
+
 ## 0.7.4
 
 - The activity-bar (sidebar) icon is the new ram-head logo.

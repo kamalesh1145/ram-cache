@@ -2,7 +2,7 @@
   "name": "ram-cache",
   "displayName": "RAM Cache",
   "description": "Live RAM graph and an in-depth breakdown by process, application and folder. Clears the OS file cache automatically at a threshold without stopping any program. Linux, macOS and Windows.",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "publisher": "KamaleshAP",
   "repository": {
     "type": "git",
